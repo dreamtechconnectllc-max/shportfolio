@@ -141,9 +141,9 @@
 
     /* From Uiverse.io by kleenpulse - https://uiverse.io/kleenpulse/dangerous-horse-41
        MIT License, Copyright (c) kleenpulse (Liquid)
-       Adapted: scoped as .resume-btn (the page already used .btn), keyframes renamed,
-       used on the resume download link with a download icon, padding sized for touch. */
-    .resume-btn {
+       Adapted: scoped as .glow-btn (the page already used .btn), keyframes renamed,
+       used on links (resume download + product cards) with an icon, padding sized for touch. */
+    .glow-btn {
       --border-color: linear-gradient(-45deg, #ffae00, #7e03aa, #00fffb);
       --border-width: 0.125em;
       --curve-size: 0.5em;
@@ -177,29 +177,29 @@
       );
       transition: color 250ms;
     }
-    .resume-btn svg { width: 1.1em; height: 1.1em; }
+    .glow-btn svg { width: 1.1em; height: 1.1em; }
 
-    .resume-btn::after,
-    .resume-btn::before {
+    .glow-btn::after,
+    .glow-btn::before {
       content: "";
       position: absolute;
       inset: 0;
     }
 
-    .resume-btn::before {
+    .glow-btn::before {
       background: var(--border-color);
       background-size: 300% 300%;
-      animation: resume-btn-move-bg 5s ease infinite;
+      animation: glow-btn-move-bg 5s ease infinite;
       z-index: -2;
     }
 
-    @keyframes resume-btn-move-bg {
+    @keyframes glow-btn-move-bg {
       0% { background-position: 31% 0%; }
       50% { background-position: 70% 100%; }
       100% { background-position: 31% 0%; }
     }
 
-    .resume-btn::after {
+    .glow-btn::after {
       background: var(--bg);
       z-index: -1;
       clip-path: polygon(
@@ -213,7 +213,7 @@
       transition: clip-path 500ms;
     }
 
-    .resume-btn:where(:hover, :focus)::after {
+    .glow-btn:where(:hover, :focus)::after {
       clip-path: polygon(
         calc(100% - var(--border-width)) calc(100% - calc(var(--curve-size) + var(--border-width) * 0.5)),
         calc(100% - var(--border-width)) var(--border-width),
@@ -225,11 +225,11 @@
       transition: 200ms;
     }
 
-    .resume-btn:where(:hover, :focus) {
+    .glow-btn:where(:hover, :focus) {
       color: #fff;
     }
 
-    .hero-media .resume-btn { margin-top: 28px; }
+    .hero-media .glow-btn { margin-top: 28px; }
 
     .hero-photo {
       position: absolute;
@@ -357,16 +357,13 @@
     .card-text { margin: 14px 0 0; color: var(--muted); font-size: 17px; }
     .tags { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 20px 0 0; padding: 0; }
     .tags li { font-size: 13px; font-weight: 500; color: #d4d4d9; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line-strong); background: var(--bg-raised-2); }
-    .card-link {
-      margin-top: auto; padding-top: 28px;
-      display: inline-flex; align-items: center; gap: 10px; align-self: flex-start;
-      font-weight: 600; font-size: 17px; text-decoration: none; color: #fff;
-    }
-    .card-link svg { width: 18px; height: 18px; transition: transform .2s ease; }
-    .card-link:hover { color: var(--pink); }
-    .card-link:hover svg { transform: translate(3px, -3px); }
-    /* whole card clickable */
-    .card-link::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+    /* Button sits at the bottom of the card, above the whole-card click area */
+    .card-actions { margin-top: auto; padding-top: 28px; }
+    .card-actions .glow-btn { z-index: 1; }
+    /* Whole card clickable: a separate overlay link (the button's own ::before/::after
+       are used by its gradient effect). Hidden from screen readers and the Tab key,
+       since the button already links to the same page. */
+    .card-hit { position: absolute; inset: 0; z-index: 0; border-radius: inherit; }
 
     /* ---------- Let's Connect ---------- */
     .connect-head { text-align: center; }
@@ -413,7 +410,7 @@
     @media (prefers-reduced-motion: reduce) {
       .js .reveal { opacity: 1; transform: none; transition: none; }
       .card, .social { transition: none; }
-      .resume-btn::before { animation: none; }
+      .glow-btn::before { animation: none; }
     }
 
     /* ---------- Responsive ---------- */
@@ -453,7 +450,7 @@
       .nav-logo img { height: 28px; }
       .nav-links { gap: 16px; }
       .nav-links a { font-size: 15px; }
-      .resume-btn { width: 100%; }
+      .glow-btn { width: 100%; }
       .footer .container { justify-content: center; text-align: center; }
     }
   </style>
@@ -502,7 +499,7 @@
           <p class="video-caption">Virtual introduction &middot; 3 min</p>
           <!-- Button style from Uiverse.io by kleenpulse - https://uiverse.io/kleenpulse/dangerous-horse-41
                MIT License, Copyright (c) kleenpulse (Liquid) -->
-          <a class="resume-btn" href="assets/Shawny_Hargrove_Resume.docx" download="Shawny_Hargrove_Resume.docx">
+          <a class="glow-btn" href="assets/Shawny_Hargrove_Resume.docx" download="Shawny_Hargrove_Resume.docx">
             Download Resume
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12"/><path d="m6 11 6 6 6-6"/><path d="M5 20h14"/></svg>
           </a>
@@ -534,11 +531,14 @@
               <ul class="tags" aria-label="Built with">
                 <li>Claude API</li><li>React</li><li>Supabase</li><li>Vercel</li>
               </ul>
-              <a class="card-link" href="https://connectauthor.dreamtechconnect.io/ai-course-creator" target="_blank" rel="noopener">
-                Explore ConnectAuthor
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
-              </a>
+              <div class="card-actions">
+                <a class="glow-btn" href="https://connectauthor.dreamtechconnect.io/ai-course-creator" target="_blank" rel="noopener">
+                  Explore ConnectAuthor
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+                </a>
+              </div>
             </div>
+            <a class="card-hit" href="https://connectauthor.dreamtechconnect.io/ai-course-creator" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"></a>
           </article>
 
           <!-- RIGHT: the product of the AI tool -->
@@ -558,11 +558,14 @@
               <ul class="tags" aria-label="Highlights">
                 <li>Sales enablement</li><li>E-learning</li><li>Made in ConnectAuthor</li>
               </ul>
-              <a class="card-link" href="https://learn.dreamtechconnect.io/dreamtech-connect-sales-enablement-course-5r7asq/" target="_blank" rel="noopener">
-                Preview the course
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
-              </a>
+              <div class="card-actions">
+                <a class="glow-btn" href="https://learn.dreamtechconnect.io/dreamtech-connect-sales-enablement-course-5r7asq/" target="_blank" rel="noopener">
+                  Preview the course
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+                </a>
+              </div>
             </div>
+            <a class="card-hit" href="https://learn.dreamtechconnect.io/dreamtech-connect-sales-enablement-course-5r7asq/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"></a>
           </article>
         </div>
       </div>
