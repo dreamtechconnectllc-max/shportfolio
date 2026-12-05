@@ -139,18 +139,97 @@
     }
     .video-caption::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--pink); box-shadow: 0 0 12px var(--pink); }
 
-    .btn {
-      display: inline-flex; align-items: center; gap: 14px;
-      padding: 18px 30px;
-      border-radius: 8px;
-      font: 500 19px/1 "Inter", system-ui, sans-serif;
+    /* From Uiverse.io by kleenpulse - https://uiverse.io/kleenpulse/dangerous-horse-41
+       MIT License, Copyright (c) kleenpulse (Liquid)
+       Adapted: scoped as .resume-btn (the page already used .btn), keyframes renamed,
+       used on the resume download link with a download icon, padding sized for touch. */
+    .resume-btn {
+      --border-color: linear-gradient(-45deg, #ffae00, #7e03aa, #00fffb);
+      --border-width: 0.125em;
+      --curve-size: 0.5em;
+      --blur: 30px;
+      --bg: #080312;
+      --color: #afffff;
+      color: var(--color);
+      cursor: pointer;
+
+      position: relative;
+      isolation: isolate;
+      display: inline-grid;
+      grid-auto-flow: column;
+      align-items: center;
+      gap: 0.7em;
+      place-content: center;
+      padding: 0.75em 1.75em;
+      font-size: 17px;
+      line-height: 1.2;
+      border: 0;
+      text-transform: uppercase;
       text-decoration: none;
-      transition: transform .2s ease, background-color .2s ease, color .2s ease, box-shadow .2s ease;
+      box-shadow: 10px 10px 20px rgba(0, 0, 0, 0.6);
+      clip-path: polygon(
+        0% var(--curve-size),
+        var(--curve-size) 0,
+        100% 0,
+        100% calc(100% - var(--curve-size)),
+        calc(100% - var(--curve-size)) 100%,
+        0 100%
+      );
+      transition: color 250ms;
     }
-    .btn svg { width: 20px; height: 20px; flex: none; }
-    .btn-light { background: #e4e4e7; color: #111113; }
-    .btn-light:hover { background: #fff; transform: translateY(-2px); box-shadow: 0 10px 30px -10px rgba(233,75,224,.45); }
-    .hero-media .btn { margin-top: 28px; }
+    .resume-btn svg { width: 1.1em; height: 1.1em; }
+
+    .resume-btn::after,
+    .resume-btn::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+    }
+
+    .resume-btn::before {
+      background: var(--border-color);
+      background-size: 300% 300%;
+      animation: resume-btn-move-bg 5s ease infinite;
+      z-index: -2;
+    }
+
+    @keyframes resume-btn-move-bg {
+      0% { background-position: 31% 0%; }
+      50% { background-position: 70% 100%; }
+      100% { background-position: 31% 0%; }
+    }
+
+    .resume-btn::after {
+      background: var(--bg);
+      z-index: -1;
+      clip-path: polygon(
+        var(--border-width) calc(var(--curve-size) + var(--border-width) * 0.5),
+        calc(var(--curve-size) + var(--border-width) * 0.5) var(--border-width),
+        calc(100% - var(--border-width)) var(--border-width),
+        calc(100% - var(--border-width)) calc(100% - calc(var(--curve-size) + var(--border-width) * 0.5)),
+        calc(100% - calc(var(--curve-size) + var(--border-width) * 0.5)) calc(100% - var(--border-width)),
+        var(--border-width) calc(100% - var(--border-width))
+      );
+      transition: clip-path 500ms;
+    }
+
+    .resume-btn:where(:hover, :focus)::after {
+      clip-path: polygon(
+        calc(100% - var(--border-width)) calc(100% - calc(var(--curve-size) + var(--border-width) * 0.5)),
+        calc(100% - var(--border-width)) var(--border-width),
+        calc(100% - var(--border-width)) var(--border-width),
+        calc(100% - var(--border-width)) calc(100% - calc(var(--curve-size) + var(--border-width) * 0.5)),
+        calc(100% - calc(var(--curve-size) + var(--border-width) * 0.5)) calc(100% - var(--border-width)),
+        calc(100% - calc(var(--curve-size) + var(--border-width) * 0.5)) calc(100% - var(--border-width))
+      );
+      transition: 200ms;
+    }
+
+    .resume-btn:where(:hover, :focus) {
+      color: #fff;
+    }
+
+    .hero-media .resume-btn { margin-top: 28px; }
 
     .hero-photo {
       position: absolute;
@@ -333,7 +412,8 @@
     .js .reveal.in { opacity: 1; transform: none; }
     @media (prefers-reduced-motion: reduce) {
       .js .reveal { opacity: 1; transform: none; transition: none; }
-      .card, .social, .btn { transition: none; }
+      .card, .social { transition: none; }
+      .resume-btn::before { animation: none; }
     }
 
     /* ---------- Responsive ---------- */
@@ -373,7 +453,7 @@
       .nav-logo img { height: 28px; }
       .nav-links { gap: 16px; }
       .nav-links a { font-size: 15px; }
-      .btn { width: 100%; justify-content: center; }
+      .resume-btn { width: 100%; }
       .footer .container { justify-content: center; text-align: center; }
     }
   </style>
@@ -420,7 +500,9 @@
             </video>
           </figure>
           <p class="video-caption">Virtual introduction &middot; 3 min</p>
-          <a class="btn btn-light" href="assets/Shawny_Hargrove_Resume.docx" download="Shawny_Hargrove_Resume.docx">
+          <!-- Button style from Uiverse.io by kleenpulse - https://uiverse.io/kleenpulse/dangerous-horse-41
+               MIT License, Copyright (c) kleenpulse (Liquid) -->
+          <a class="resume-btn" href="assets/Shawny_Hargrove_Resume.docx" download="Shawny_Hargrove_Resume.docx">
             Download Resume
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12"/><path d="m6 11 6 6 6-6"/><path d="M5 20h14"/></svg>
           </a>
